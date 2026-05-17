@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV / Excel to XLSX Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div>
+        <h1>CSV / Excel to XLSX Converter</h1>
+        <p class="subtitle">Upload one or more CSV or Excel files, then download one combined formatted Excel workbook.</p>
+      </div>
+    </div>
+
+    <section class="workspace">
+      <div class="panel controls">
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload CSV or Excel files">
+          <div>
+            <strong>Upload CSV / Excel Files</strong>
+            <span>CLICK OR DRAG &amp; DROP</span>
+          </div>
+        </div>
+        <input id="csvFile" type="file" accept=".csv,text/csv,.xlsx,.xlsm,.xltx,.xltm,.xls,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12" multiple />
+
+        <label for="outputName">Download file name</label>
+        <input id="outputName" type="text" value="converted.xlsx" />
+
+        <div class="row">
+          <div>
+            <label for="delimiter">Delimiter</label>
+            <select id="delimiter">
+              <option value="auto">Auto detect</option>
+              <option value=",">Comma (,)</option>
+              <option value=";">Semicolon (;)</option>
+              <option value="	">Tab</option>
+              <option value="|">Pipe (|)</option>
+            </select>
+          </div>
+          <div>
+            <label for="sheetName">Sheet name</label>
+            <input id="sheetName" type="text" value="CSV Data" maxlength="31" />
+          </div>
+        </div>
+
+        <label class="option" for="formatHeaders">
+          <input id="formatHeaders" type="checkbox" checked />
+          Format first row as table header
+        </label>
+
+        <label class="option" for="trimCells">
+          <input id="trimCells" type="checkbox" checked />
+          Trim spaces around cell values
+        </label>
+
+        <label class="option" for="createGroupedSheets">
+          <input id="createGroupedSheets" type="checkbox" checked />
+          Create new sheets from DESCRIPTION
+        </label>
+
+        <label for="groupMode">New sheet option</label>
+        <select id="groupMode">
+          <option value="none">None</option>
+          <option value="exact">All Material</option>
+        </select>
+
+        <div class="actions">
+          <button class="primary" id="downloadBtn" disabled>Download XLSX</button>
+          <button class="secondary" id="clearBtn" disabled>Clear</button>
+        </div>
+
+        <div class="status" id="status">No CSV or Excel uploaded yet.</div>
+        <div class="hint">Please note that the generated workbook may contain inaccuracies and should be visually verified before use. In some cases, Material Bill CAD CSV files may not combine correctly due to formatting or data inconsistencies.</div>
+      </div>
+
+      <aside class="panel file-panel" aria-label="Uploaded files">
+        <div class="file-panel-header">
+          <div>
+            <h2>Uploaded Files</h2>
+            <p>Drag files to set combine order.</p>
+          </div>
+        </div>
+        <div class="file-list empty" id="uploadedFiles">
+          <div class="file-empty">No files uploaded yet.</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <div class="watermark" aria-label="Developed by SRV">DEVELOPED BY SRV</div>
+  <script src="app.js"></script>
+</body>
+</html>
+
